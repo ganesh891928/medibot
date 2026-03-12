@@ -1,0 +1,4 @@
+first , install all the requirements :- pip install -r requirements.txt
+second , make the django migrations :- python manage.py makemigrations
+third , make the all types of migrations :- python manage.py migrate
+fourth and last , run the django server :- python manage.py runserver

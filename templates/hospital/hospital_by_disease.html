@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ specialty }} Specialists - MediBot{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Page Header -->
+    <div class="text-center mb-5">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'chatbot:index' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'hospital:hospital_list' %}">Hospitals</a></li>
+                <li class="breadcrumb-item active">{{ disease_name }}</li>
+            </ol>
+        </nav>
+        
+        <h1 class="display-5 fw-bold" style="color: #1a5f7a;">
+            <i class="fas fa-search-plus me-3"></i>Hospitals for {{ disease_name|title }}
+        </h1>
+        <p class="lead text-muted">
+            Showing hospitals with <strong>{{ specialty }}</strong> specialists
+        </p>
+    </div>
+
+    <!-- Location Filter -->
+    <div class="card shadow-sm border-0 mb-5">
+        <div class="card-body">
+            <form method="GET" class="row g-3 align-items-end">
+                <div class="col-md-9">
+                    <label class="form-label">
+                        <i class="fas fa-map-marker-alt me-2"></i>Filter by Your Location
+                    </label>
+                    <input type="text" name="location" class="form-control form-control-lg" 
+                           placeholder="Enter your city or district..." value="{{ user_location }}">
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <i class="fas fa-search me-2"></i>Find Nearby
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Info Box -->
+    <div class="alert alert-info shadow-sm mb-5">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-info-circle fa-2x me-3"></i>
+            <div>
+                <strong>{{ disease_name|title }}</strong> is typically treated by specialists in 
+                <strong>{{ specialty }}</strong>. We found <strong>{{ hospitals.count }}</strong> 
+                hospital{% if hospitals.count != 1 %}s{% endif %} with this specialty.
+            </div>
+        </div>
+    </div>
+
+    <!-- Hospital Results -->
+    <div class="row g-4">
+        {% for hospital in hospitals %}
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-0 hospital-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="card-title mb-1">{{ hospital.name }}</h5>
+                            <p class="text-muted small mb-0">
+                                <i class="fas fa-map-marker-alt me-1"></i>
+                                {{ hospital.city }}, {{ hospital.district }}
+                            </p>
+                        </div>
+                        <div class="text-end">
+                            <div class="text-warning mb-1">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= hospital.rating %}
+                                        <i class="fas fa-star"></i>
+                                    {% else %}
+                                        <i class="far fa-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <small class="text-muted">{{ hospital.rating }}/5</small>
+                        </div>
+                    </div>
+
+                    <p class="text-muted small">
+                        <i class="fas fa-location-arrow me-2"></i>
+                        {{ hospital.address }}
+                    </p>
+
+                    <div class="mb-3">
+                        <span class="badge bg-primary me-1">
+                            <i class="fas fa-user-md me-1"></i>{{ specialty }}
+                        </span>
+                        {% if hospital.emergency_available %}
+                        <span class="badge bg-danger me-1">
+                            <i class="fas fa-ambulance me-1"></i>Emergency
+                        </span>
+                        {% endif %}
+                        {% if hospital.is_featured %}
+                        <span class="badge bg-warning text-dark">
+                            <i class="fas fa-star me-1"></i>Featured
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'hospital:hospital_detail' hospital.id %}" 
+                           class="btn btn-outline-primary flex-grow-1">
+                            <i class="fas fa-info-circle me-1"></i>Details
+                        </a>
+                        <a href="tel:{{ hospital.phone_number }}" 
+                           class="btn btn-success flex-grow-1">
+                            <i class="fas fa-phone-alt me-1"></i>Call
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-hospital-alt fa-4x text-muted mb-4"></i>
+                    <h4>No Hospitals Found</h4>
+                    <p class="text-muted mb-4">
+                        We couldn't find hospitals with <strong>{{ specialty }}</strong> specialty
+                        {% if user_location %} in <strong>{{ user_location }}</strong>{% endif %}.
+                    </p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{% url 'hospital:hospital_list' %}" class="btn btn-primary">
+                            <i class="fas fa-list me-2"></i>View All Hospitals
+                        </a>
+                        <a href="{% url 'hospital:search_by_disease' disease_name %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-redo me-2"></i>Search Without Location
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Back to Chat -->
+    <div class="text-center mt-5">
+        <a href="{% url 'chatbot:chat' %}" class="btn btn-lg btn-outline-success">
+            <i class="fas fa-robot me-2"></i>Back to MediBot Chat
+        </a>
+    </div>
+</div>
+
+<style>
+.hospital-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hospital-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,515 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ hospital.name }} - MediBot Hospital Directory{% endblock %}
+
+{% block content %}
+<section class="section-padding">
+    <div class="container">
+        <!-- Hospital Header -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div style="height: 300px; border-radius: 15px; overflow: hidden; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+                    {% if hospital.image_url %}
+                        <img src="{{ hospital.image_url }}" alt="{{ hospital.name }}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div style="width: 100%; height: 100%; display: none; align-items: center; justify-content: center;">
+                            <i class="fas fa-hospital" style="font-size: 80px; color: white;"></i>
+                        </div>
+                    {% else %}
+                        <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-hospital" style="font-size: 80px; color: white;"></i>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="col-md-8">
+                <div class="mb-3">
+                    <h1 style="color: var(--primary-color); margin-bottom: 10px;">{{ hospital.name }}</h1>
+                    <p class="text-muted" style="margin-bottom: 15px;">
+                        <i class="fas fa-map-marker-alt"></i> {{ hospital.address }}, {{ hospital.city }}, {{ hospital.district }}, {{ hospital.state }}
+                    </p>
+                </div>
+                
+                <!-- Quick Info Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <div style="padding: 15px; background: var(--light-background); border-radius: 10px;">
+                            <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 5px;">
+                                <i class="fas fa-phone"></i> Phone
+                            </div>
+                            <div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">
+                                {{ hospital.phone }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div style="padding: 15px; background: var(--light-background); border-radius: 10px;">
+                            <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 5px;">
+                                <i class="fas fa-envelope"></i> Email
+                            </div>
+                            <div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">
+                                {{ hospital.email }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rating and Features -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div style="padding: 15px; background: var(--light-background); border-radius: 10px;">
+                            <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 8px;">
+                                Rating
+                            </div>
+                            <div class="stars" style="font-size: 18px;">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= hospital.rating %}
+                                        <i class="fas fa-star" style="color: #F39C12;"></i>
+                                    {% else %}
+                                        <i class="far fa-star" style="color: #BDC3C7;"></i>
+                                    {% endif %}
+                                {% endfor %}
+                                <span style="margin-left: 10px; color: var(--text-primary); font-weight: 600;">
+                                    {{ hospital.rating|floatformat:1 }}/5.0
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div style="padding: 15px; background: var(--light-background); border-radius: 10px;">
+                            <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 8px;">
+                                Hospital Features
+                            </div>
+                            <div>
+                                {% if hospital.emergency_available %}
+                                <span style="display: inline-block; background: var(--danger-color); color: white; padding: 5px 10px; border-radius: 5px; font-size: 12px; margin-right: 5px; margin-bottom: 5px;">
+                                    <i class="fas fa-ambulance"></i> 24/7 Emergency
+                                </span>
+                                {% endif %}
+                                <span style="display: inline-block; background: var(--success-color); color: white; padding: 5px 10px; border-radius: 5px; font-size: 12px; margin-right: 5px; margin-bottom: 5px;">
+                                    <i class="fas fa-bed"></i> {{ hospital.bed_count }} Beds
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tabs Navigation -->
+        <ul class="nav nav-tabs" style="border-bottom: 2px solid #E8EDF2; margin-bottom: 30px;">
+            <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#specializations">Specializations</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#facilities">Facilities</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#location">Location & Map</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#reviews">Reviews</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#appointment">Book Appointment</a>
+            </li>
+        </ul>
+        
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- About Tab -->
+            <div class="tab-pane fade show active" id="about">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h3 style="color: var(--primary-color); margin-bottom: 20px;">About {{ hospital.name }}</h3>
+                        <p>{{ hospital.description }}</p>
+                        
+                        <div style="background: var(--light-background); padding: 20px; border-radius: 10px; margin-top: 30px;">
+                            <div class="row">
+                                <div class="col-md-4 text-center mb-3">
+                                    <div style="font-size: 28px; font-weight: 700; color: var(--primary-color);">
+                                        {{ hospital.established_year }}
+                                    </div>
+                                    <div style="color: var(--text-secondary); font-size: 14px;">
+                                        Established Year
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-center mb-3">
+                                    <div style="font-size: 28px; font-weight: 700; color: var(--primary-color);">
+                                        {{ hospital.bed_count }}
+                                    </div>
+                                    <div style="color: var(--text-secondary); font-size: 14px;">
+                                        Total Beds
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-center mb-3">
+                                    <div style="font-size: 28px; font-weight: 700; color: var(--primary-color);">
+                                        {{ hospital.specializations.count }}
+                                    </div>
+                                    <div style="color: var(--text-secondary); font-size: 14px;">
+                                        Specializations
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Specializations Tab -->
+            <div class="tab-pane fade" id="specializations">
+                <h3 style="color: var(--primary-color); margin-bottom: 20px;">Medical Specializations</h3>
+                <div class="row">
+                    {% for spec in hospital.specializations.all %}
+                    <div class="col-md-6 mb-4">
+                        <div style="border-left: 4px solid var(--primary-color); padding: 15px; background: var(--light-background); border-radius: 8px;">
+                            <h5 style="color: var(--primary-color); margin-bottom: 10px;">{{ spec.specialty_name }}</h5>
+                            {% if spec.department_head %}
+                            <p style="margin: 0;">
+                                <strong>Department Head:</strong> {{ spec.department_head }}
+                            </p>
+                            {% endif %}
+                            {% if spec.availability %}
+                            <p style="margin: 0; margin-top: 8px;">
+                                <strong>Availability:</strong> {{ spec.availability }}
+                            </p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12">
+                        <p class="text-muted">No specializations listed.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Facilities Tab -->
+            <div class="tab-pane fade" id="facilities">
+                <h3 style="color: var(--primary-color); margin-bottom: 20px;">Hospital Facilities</h3>
+                <div class="row">
+                    {% for facility in hospital.facilities.all %}
+                    <div class="col-md-6 mb-3">
+                        <div style="display: flex; align-items: flex-start; padding: 15px; background: var(--light-background); border-radius: 8px;">
+                            <i class="fas fa-check-circle" style="color: var(--success-color); margin-right: 15px; margin-top: 3px;"></i>
+                            <div>
+                                <h6 style="margin-bottom: 5px;">{{ facility.facility_name }}</h6>
+                                <p style="margin: 0; font-size: 14px; color: var(--text-secondary);">
+                                    {{ facility.description }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12">
+                        <p class="text-muted">No facilities listed.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Location & Map Tab -->
+            <div class="tab-pane fade" id="location">
+                <h3 style="color: var(--primary-color); margin-bottom: 20px;">Location & Map</h3>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div style="background: var(--light-background); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                            <h5 style="color: var(--primary-color); margin-bottom: 15px;">
+                                <i class="fas fa-map-marker-alt"></i> Address
+                            </h5>
+                            <p style="margin-bottom: 10px;">
+                                <strong>{{ hospital.name }}</strong>
+                            </p>
+                            <p style="margin-bottom: 5px;">
+                                {{ hospital.address_line_1 }}
+                            </p>
+                            {% if hospital.address_line_2 %}
+                            <p style="margin-bottom: 5px;">
+                                {{ hospital.address_line_2 }}
+                            </p>
+                            {% endif %}
+                            <p style="margin-bottom: 15px;">
+                                {{ hospital.city }}, {{ hospital.state }} - {{ hospital.pincode }}
+                            </p>
+                            
+                            <div style="display: flex; gap: 10px;">
+                                <a href="{{ hospital.maps_link }}" target="_blank" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-external-link-alt"></i> View on Google Maps
+                                </a>
+                                {% if hospital.phone %}
+                                <a href="tel:{{ hospital.phone }}" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-phone"></i> Call Now
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div style="background: var(--light-background); padding: 20px; border-radius: 10px;">
+                            <h5 style="color: var(--primary-color); margin-bottom: 15px;">
+                                <i class="fas fa-map"></i> Interactive Map
+                            </h5>
+                            {% if hospital.latitude and hospital.longitude %}
+                            <div id="hospitalMap" style="height: 300px; border-radius: 8px;"></div>
+                            {% else %}
+                            <div style="height: 300px; border-radius: 8px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; color: var(--text-secondary);">
+                                <div style="text-align: center;">
+                                    <i class="fas fa-map-marked-alt" style="font-size: 48px; margin-bottom: 15px;"></i>
+                                    <p>Map coordinates not available for this hospital.</p>
+                                    <a href="{{ hospital.maps_link }}" target="_blank" class="btn btn-primary btn-sm">
+                                        View on Google Maps
+                                    </a>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reviews Tab -->
+            <div class="tab-pane fade" id="reviews">
+                <h3 style="color: var(--primary-color); margin-bottom: 20px;">Patient Reviews</h3>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div style="text-align: center; padding: 20px; background: var(--light-background); border-radius: 10px;">
+                            <div style="font-size: 48px; font-weight: 700; color: var(--primary-color);">
+                                {{ hospital.rating|floatformat:1 }}
+                            </div>
+                            <div class="stars" style="font-size: 20px; margin: 10px 0;">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= hospital.rating %}
+                                        <i class="fas fa-star" style="color: #F39C12;"></i>
+                                    {% else %}
+                                        <i class="far fa-star" style="color: #BDC3C7;"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <p style="color: var(--text-secondary); margin-bottom: 0;">
+                                Based on {{ hospital.reviews.count }} reviews
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-8">
+                        {% for review in hospital.reviews.all %}
+                        <div style="padding: 15px; border-bottom: 1px solid #E8EDF2; margin-bottom: 15px;">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                                <div>
+                                    <h6 style="margin-bottom: 3px;">{{ review.reviewer_name }}</h6>
+                                    {% if review.is_verified %}
+                                    <span style="font-size: 12px; color: var(--success-color);">
+                                        <i class="fas fa-check-circle"></i> Verified Patient
+                                    </span>
+                                    {% endif %}
+                                </div>
+                                <div style="font-size: 14px;">
+                                    {% for i in "12345" %}
+                                        {% if forloop.counter <= review.rating %}
+                                            <i class="fas fa-star" style="color: #F39C12;"></i>
+                                        {% else %}
+                                            <i class="far fa-star" style="color: #BDC3C7;"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <p style="margin: 0; color: var(--text-primary);">{{ review.review_text }}</p>
+                        </div>
+                        {% empty %}
+                        <p class="text-muted">No reviews yet. Be the first to review!</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book Appointment Tab -->
+            <div class="tab-pane fade" id="appointment">
+                <h3 style="color: var(--primary-color); margin-bottom: 30px;">Book an Appointment</h3>
+                
+                <form id="appointmentForm" style="max-width: 600px;">
+                    <input type="hidden" name="hospital_id" value="{{ hospital.id }}">
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" name="patient_name" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" class="form-control" name="patient_email" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-control" name="patient_phone" required placeholder="10-digit number">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Specialization *</label>
+                        <select class="form-select" name="specialty" required>
+                            <option value="">Select specialization...</option>
+                            {% for spec in hospital.specializations.all %}
+                            <option value="{{ spec.specialty_name }}">{{ spec.specialty_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Appointment Date *</label>
+                            <input type="date" class="form-control" name="appointment_date" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Appointment Time *</label>
+                            <input type="time" class="form-control" name="appointment_time" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Reason for Visit *</label>
+                        <textarea class="form-control" name="reason" rows="4" required placeholder="Describe your symptoms or reason for visit..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <i class="fas fa-calendar-check"></i> Book Appointment
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.nav-tabs .nav-link {
+    color: var(--text-secondary);
+    border: none;
+    padding: 12px 20px;
+    font-weight: 500;
+}
+
+.nav-tabs .nav-link:hover {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.form-control, .form-select {
+    border: 2px solid #E8EDF2;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 102, 204, 0.15);
+}
+
+.btn-lg {
+    padding: 15px 30px;
+    font-size: 16px;
+}
+
+#hospitalMap {
+    height: 300px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+</style>
+
+<script>
+document.getElementById('appointmentForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const formData = new FormData(e.target);
+    const hospitalId = formData.get('hospital_id');
+    
+    const appointmentData = {
+        patient_name: formData.get('patient_name'),
+        patient_email: formData.get('patient_email'),
+        patient_phone: formData.get('patient_phone'),
+        specialty: formData.get('specialty'),
+        appointment_date: formData.get('appointment_date'),
+        appointment_time: formData.get('appointment_time'),
+        reason: formData.get('reason')
+    };
+    
+    const errors = validateAppointmentForm(appointmentData);
+    if (errors.length > 0) {
+        showNotification('error', errors.join('\n'));
+        return;
+    }
+    
+    const result = await HospitalManager.bookAppointment(hospitalId, appointmentData);
+    if (result) {
+        document.getElementById('appointmentForm').reset();
+    }
+});
+</script>
+
+{% if hospital.latitude and hospital.longitude %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    try {
+        // Check if Leaflet is loaded
+        if (typeof L === 'undefined') {
+            console.error('Leaflet library not loaded');
+            document.getElementById('hospitalMap').innerHTML = '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--text-secondary);"><div><i class="fas fa-exclamation-triangle" style="font-size: 24px; margin-bottom: 10px;"></i><br>Map library failed to load</div></div>';
+            return;
+        }
+        
+        // Initialize the map
+        var map = L.map('hospitalMap').setView([{{ hospital.latitude }}, {{ hospital.longitude }}], 15);
+        
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(map);
+        
+        // Add a marker for the hospital
+        var marker = L.marker([{{ hospital.latitude }}, {{ hospital.longitude }}]).addTo(map);
+        
+        // Add a popup to the marker
+        marker.bindPopup(`
+            <div style="text-align: center; max-width: 200px;">
+                <strong>{{ hospital.name }}</strong><br>
+                <small>{{ hospital.address_line_1 }}<br>
+                {{ hospital.city }}, {{ hospital.state }}</small><br>
+                <a href="{{ hospital.maps_link }}" target="_blank" style="color: #007bff; text-decoration: none;">View on Google Maps</a>
+            </div>
+        `).openPopup();
+        
+        // Add a circle to show approximate location (500m radius)
+        L.circle([{{ hospital.latitude }}, {{ hospital.longitude }}], {
+            color: '#007bff',
+            fillColor: '#007bff',
+            fillOpacity: 0.1,
+            radius: 500,
+            weight: 2
+        }).addTo(map);
+        
+        // Force map to resize after container is visible
+        setTimeout(function() {
+            map.invalidateSize();
+        }, 100);
+        
+    } catch (error) {
+        console.error('Error initializing map:', error);
+        document.getElementById('hospitalMap').innerHTML = '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--text-secondary);"><div><i class="fas fa-exclamation-triangle" style="font-size: 24px; margin-bottom: 10px;"></i><br>Failed to load map</div></div>';
+    }
+});
+</script>
+{% endif %}
+
+{% endblock %}

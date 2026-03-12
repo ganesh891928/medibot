@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ disease.name }} - MediBot Medical Information{% endblock %}
+
+{% block content %}
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Disease Header -->
+                <div style="margin-bottom: 40px; padding-bottom: 30px; border-bottom: 2px solid #E8EDF2;">
+                    <h1 style="color: var(--primary-color); margin-bottom: 15px;">{{ disease.name }}</h1>
+                    
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <!-- Risk Level Badge -->
+                        <span style="display: inline-block; padding: 8px 15px; border-radius: 20px; font-size: 14px; font-weight: 600;
+                                    {% if disease.risk_level == 'CRITICAL' %}
+                                    background: rgba(231, 76, 60, 0.15); color: #E74C3C;
+                                    {% elif disease.risk_level == 'HIGH' %}
+                                    background: rgba(243, 156, 18, 0.15); color: #F39C12;
+                                    {% elif disease.risk_level == 'MODERATE' %}
+                                    background: rgba(52, 152, 219, 0.15); color: #3498DB;
+                                    {% else %}
+                                    background: rgba(39, 174, 96, 0.15); color: #27AE60;
+                                    {% endif %}">
+                            <i class="fas fa-exclamation-circle"></i> Risk: {{ disease.risk_level }}
+                        </span>
+                        
+                        <!-- Specialty Badge -->
+                        <span style="display: inline-block; padding: 8px 15px; border-radius: 20px; font-size: 14px; font-weight: 600;
+                                    background: rgba(0, 102, 204, 0.15); color: var(--primary-color);">
+                            <i class="fas fa-stethoscope"></i> {{ disease.specialty_required }}
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Description -->
+                <div style="margin-bottom: 40px;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Overview</h3>
+                    <p style="line-height: 1.8; color: var(--text-secondary);">
+                        {{ disease.description }}
+                    </p>
+                </div>
+                
+                <!-- Symptoms -->
+                <div style="margin-bottom: 40px;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 20px;">Associated Symptoms</h3>
+                    
+                    {% if related_symptoms %}
+                    <div class="row">
+                        {% for symptom in related_symptoms %}
+                        <div class="col-md-6 mb-3">
+                            <div style="padding: 15px; background: var(--light-background); border-radius: 10px; border-left: 4px solid var(--primary-color);">
+                                <h6 style="margin-bottom: 8px; color: var(--primary-color);">
+                                    <i class="fas fa-heartbeat"></i> {{ symptom.symptom.name }}
+                                </h6>
+                                <p style="margin: 0; font-size: 13px; color: var(--text-secondary);">
+                                    {{ symptom.symptom.description }}
+                                </p>
+                                {% if symptom.correlation_strength >= 0.8 %}
+                                <span style="font-size: 12px; color: var(--danger-color); margin-top: 8px; display: block;">
+                                    <i class="fas fa-arrow-up"></i> Strong correlation
+                                </span>
+                                {% elif symptom.correlation_strength >= 0.5 %}
+                                <span style="font-size: 12px; color: var(--warning-color); margin-top: 8px; display: block;">
+                                    <i class="fas fa-minus"></i> Moderate correlation
+                                </span>
+                                {% else %}
+                                <span style="font-size: 12px; color: var(--success-color); margin-top: 8px; display: block;">
+                                    <i class="fas fa-arrow-down"></i> Weak correlation
+                                </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No specific symptoms listed.</p>
+                    {% endif %}
+                </div>
+                
+                <!-- Treatment Information -->
+                <div style="margin-bottom: 40px;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Treatment Overview</h3>
+                    <div style="padding: 20px; background: var(--light-background); border-radius: 10px; border-left: 4px solid var(--success-color);">
+                        <p style="margin: 0; line-height: 1.8; color: var(--text-secondary);">
+                            {{ disease.treatment_overview }}
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- When to See Doctor -->
+                <div style="margin-bottom: 40px;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">When to See a Doctor</h3>
+                    <div style="padding: 20px; background: rgba(231, 76, 60, 0.05); border-radius: 10px; border-left: 4px solid var(--danger-color);">
+                        <p style="margin: 0; line-height: 1.8; color: var(--text-secondary);">
+                            {{ disease.when_to_see_doctor }}
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: 15px; margin-bottom: 40px;">
+                    <a href="{% url 'hospital:search_by_disease' disease.name %}" class="btn btn-primary" style="padding: 12px 30px;">
+                        <i class="fas fa-hospital"></i> Find Hospitals for {{ disease.specialty_required }}
+                    </a>
+                    <a href="{% url 'chatbot:chat' %}" class="btn btn-outline-primary" style="padding: 12px 30px;">
+                        <i class="fas fa-comments"></i> Chat with MediBot
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Quick Facts -->
+                <div style="background: var(--light-background); padding: 25px; border-radius: 15px; margin-bottom: 30px;">
+                    <h5 style="color: var(--primary-color); margin-bottom: 20px;">
+                        <i class="fas fa-info-circle"></i> Quick Facts
+                    </h5>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 5px;">Risk Level</div>
+                        <div style="font-size: 16px; font-weight: 600; color: var(--primary-color);">
+                            {% if disease.risk_level == 'CRITICAL' %}
+                            🔴 Critical
+                            {% elif disease.risk_level == 'HIGH' %}
+                            🟠 High
+                            {% elif disease.risk_level == 'MODERATE' %}
+                            🟡 Moderate
+                            {% else %}
+                            🟢 Low
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 5px;">Specialty Required</div>
+                        <div style="font-size: 16px; font-weight: 600; color: var(--primary-color);">
+                            {{ disease.specialty_required }}
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 0;">
+                        <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 5px;">Related Symptoms</div>
+                        <div style="font-size: 16px; font-weight: 600; color: var(--primary-color);">
+                            {{ related_symptoms.count }} symptoms
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recommended Specialists -->
+                <div style="background: var(--light-background); padding: 25px; border-radius: 15px; margin-bottom: 30px;">
+                    <h5 style="color: var(--primary-color); margin-bottom: 20px;">
+                        <i class="fas fa-user-md"></i> Recommended Specialists
+                    </h5>
+                    
+                    {% if specialist_list %}
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        {% for specialist in specialist_list %}
+                        <li style="padding: 10px 0; border-bottom: 1px solid #E8EDF2;">
+                            <div style="font-weight: 500; color: var(--text-primary);">{{ specialist }}</div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p style="margin: 0; color: var(--text-secondary); font-size: 14px;">
+                        Primary: {{ disease.specialty_required }}
+                    </p>
+                    {% endif %}
+                </div>
+                
+                <!-- Important Disclaimer -->
+                <div style="background: rgba(231, 76, 60, 0.05); padding: 20px; border-radius: 10px; border-left: 4px solid var(--danger-color);">
+                    <h6 style="color: var(--danger-color); margin-bottom: 12px;">
+                        <i class="fas fa-exclamation-triangle"></i> Disclaimer
+                    </h6>
+                    <p style="margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+                        This information is for educational purposes only and should not be considered medical advice. 
+                        Always consult a qualified healthcare professional for accurate diagnosis and treatment.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

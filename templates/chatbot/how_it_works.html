@@ -1,0 +1,362 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}How MediBot Works - AI-Powered Medical Assistant{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section style="background: linear-gradient(135deg, #00A8A8, #1976D2); color: white; padding: 80px 0; margin-bottom: 60px;">
+    <div class="container">
+        <h1 style="font-size: 48px; margin-bottom: 20px;">How MediBot Works</h1>
+        <p style="font-size: 18px; margin-bottom: 0;">Understanding Your Symptoms, Finding Your Solution</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <!-- Main Steps -->
+        <h2 style="color: #00A8A8; text-align: center; margin-bottom: 50px; font-weight: 700;">The 4-Step Process</h2>
+        
+        <div style="margin-bottom: 60px;">
+            <!-- Step 1 -->
+            <div class="row align-items-center mb-5">
+                <div class="col-md-6 mb-4 order-md-1">
+                    <div style="background: #F8F9FA; padding: 40px; border-radius: 15px; height: 100%;">
+                        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                            <div style="width: 60px; height: 60px; background: #00A8A8; border-radius: 50%; 
+                                        display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; margin-right: 20px;">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3 style="margin-bottom: 0; color: #00A8A8; font-weight: 700;">Step 1: Describe Your Symptoms</h3>
+                        </div>
+                        <p style="color: #2c3e50; line-height: 1.8; font-size: 16px;">
+                            Start a conversation with our AI chatbot. Tell us about your symptoms, their duration, severity, and any other 
+                            relevant medical history. You can describe your symptoms in natural language - just talk to the chatbot like you 
+                            would to a doctor!
+                        </p>
+                        <div style="background: white; padding: 15px; border-radius: 10px; margin-top: 20px; border-left: 4px solid #00A8A8;">
+                            <p style="margin: 0; color: #34495e; font-size: 15px;">
+                                <strong>Tip:</strong> Be as detailed as possible about your symptoms for more accurate analysis.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4 order-md-2">
+                    <div style="text-align: center;">
+                        <div style="background: linear-gradient(135deg, #00A8A8, #1976D2); 
+                                    color: white; padding: 80px 40px; border-radius: 15px;">
+                            <i class="fas fa-microphone" style="font-size: 100px; opacity: 0.3; margin-bottom: 20px;"></i>
+                            <h4>Natural Conversation</h4>
+                            <p>Chat naturally about your health concerns</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="row align-items-center mb-5">
+                <div class="col-md-6 mb-4 order-md-2">
+                    <div style="background: #F8F9FA; padding: 40px; border-radius: 15px; height: 100%;">
+                        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                            <div style="width: 60px; height: 60px; background: #1976D2; border-radius: 50%; 
+                                        display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; margin-right: 20px;">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3 style="margin-bottom: 0; color: #1976D2; font-weight: 700;">Step 2: AI Analysis</h3>
+                        </div>
+                        <p style="color: #2c3e50; line-height: 1.8; font-size: 16px;">
+                            Our advanced machine learning algorithms analyze your symptoms against a comprehensive medical database. 
+                            The system extracts key symptoms, considers their relationships, and applies multiple disease prediction models 
+                            simultaneously to provide the most accurate assessment.
+                        </p>
+                        <div style="background: white; padding: 15px; border-radius: 10px; margin-top: 20px; border-left: 4px solid #1976D2;">
+                            <p style="margin: 0; color: #34495e; font-size: 15px;">
+                                <strong>Technology:</strong> Natural Language Processing + Deep Learning Models
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4 order-md-1">
+                    <div style="text-align: center;">
+                        <div style="background: linear-gradient(135deg, #1976D2, #00A8A8); 
+                                    color: white; padding: 80px 40px; border-radius: 15px;">
+                            <i class="fas fa-cogs" style="font-size: 100px; opacity: 0.3; margin-bottom: 20px;"></i>
+                            <h4>Intelligent Processing</h4>
+                            <p>Advanced ML algorithms analyze your data</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="row align-items-center mb-5">
+                <div class="col-md-6 mb-4 order-md-1">
+                    <div style="background: #F8F9FA; padding: 40px; border-radius: 15px; height: 100%;">
+                        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                            <div style="width: 60px; height: 60px; background: #4CAF50; border-radius: 50%; 
+                                        display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; margin-right: 20px;">
+                                <i class="fas fa-stethoscope"></i>
+                            </div>
+                            <h3 style="margin-bottom: 0; color: #4CAF50; font-weight: 700;">Step 3: Disease Predictions</h3>
+                        </div>
+                        <p style="color: #2c3e50; line-height: 1.8; font-size: 16px;">
+                            Receive a ranked list of possible conditions with confidence scores. Each prediction includes a risk level 
+                            assessment (Low, Moderate, High, Critical), relevant information about the disease, and when to seek professional 
+                            medical attention.
+                        </p>
+                        <div style="background: white; padding: 15px; border-radius: 10px; margin-top: 20px; border-left: 4px solid #4CAF50;">
+                            <p style="margin: 0; color: #34495e; font-size: 15px;">
+                                <strong>Important:</strong> These are preliminary assessments, not medical diagnoses. Always consult a doctor.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4 order-md-2">
+                    <div style="text-align: center;">
+                        <div style="background: linear-gradient(135deg, #4CAF50, #1976D2); 
+                                    color: white; padding: 80px 40px; border-radius: 15px;">
+                            <i class="fas fa-check-circle" style="font-size: 100px; opacity: 0.3; margin-bottom: 20px;"></i>
+                            <h4>Accurate Predictions</h4>
+                            <p>95%+ accuracy with confidence scores</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 4 -->
+            <div class="row align-items-center mb-5">
+                <div class="col-md-6 mb-4 order-md-2">
+                    <div style="background: #F8F9FA; padding: 40px; border-radius: 15px; height: 100%;">
+                        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                            <div style="width: 60px; height: 60px; background: #FFA726; border-radius: 50%; 
+                                        display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; margin-right: 20px;">
+                                <i class="fas fa-hospital"></i>
+                            </div>
+                            <h3 style="margin-bottom: 0; color: #FFA726; font-weight: 700;">Step 4: Find & Book Hospital</h3>
+                        </div>
+                        <p style="color: #2c3e50; line-height: 1.8; font-size: 16px;">
+                            Based on your predicted condition, we recommend the best-suited hospitals and specialists in your area. 
+                            Browse hospital profiles, check reviews and ratings, and view contact information directly through our platform.
+                        </p>
+                        <div style="background: white; padding: 15px; border-radius: 10px; margin-top: 20px; border-left: 4px solid #FFA726;">
+                            <p style="margin: 0; color: #34495e; font-size: 15px;">
+                                <strong>Coverage:</strong> 200+ hospitals across Andhra Pradesh and Telangana
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4 order-md-1">
+                    <div style="text-align: center;">
+                        <div style="background: linear-gradient(135deg, #FFA726, #00A8A8); 
+                                    color: white; padding: 80px 40px; border-radius: 15px;">
+                            <i class="fas fa-map-location-dot" style="font-size: 100px; opacity: 0.3; margin-bottom: 20px;"></i>
+                            <h4>Hospital Finder</h4>
+                            <p>Find and book hospitals nearby</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Technology Stack -->
+        <div style="background: #F8F9FA; padding: 60px 40px; border-radius: 15px; margin-bottom: 60px; margin-top: 80px;">
+            <h2 style="color: #00A8A8; text-align: center; margin-bottom: 50px; font-weight: 700;">Technology Stack</h2>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div style="text-align: center;">
+                        <div style="background: white; width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 20px; 
+                                    display: flex; align-items: center; justify-content: center; font-size: 40px; color: #00A8A8;">
+                            <i class="fas fa-flask-vial"></i>
+                        </div>
+                        <h5 style="margin-bottom: 12px; color: #2c3e50;">NLP Engine</h5>
+                        <p style="color: #34495e; font-size: 15px; margin-bottom: 0;">
+                            Advanced Natural Language Processing for understanding medical terminology and symptom descriptions
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div style="text-align: center;">
+                        <div style="background: white; width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 20px; 
+                                    display: flex; align-items: center; justify-content: center; font-size: 40px; color: #1976D2;">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h5 style="margin-bottom: 12px; color: #2c3e50;">Machine Learning</h5>
+                        <p style="color: #34495e; font-size: 15px; margin-bottom: 0;">
+                            Multiple deep learning models for disease prediction with ensemble methods
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div style="text-align: center;">
+                        <div style="background: white; width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 20px; 
+                                    display: flex; align-items: center; justify-content: center; font-size: 40px; color: #4CAF50;">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h5 style="margin-bottom: 12px; color: #2c3e50;">Medical Database</h5>
+                        <p style="color: #34495e; font-size: 15px; margin-bottom: 0;">
+                            Comprehensive disease, symptom, and hospital information curated from medical sources
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Key Features -->
+        <h2 style="color: #00A8A8; text-align: center; margin-bottom: 50px; font-weight: 700;">Key Features Explained</h2>
+        
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div style="padding: 30px; background: white; border: 2px solid #F8F9FA; border-radius: 15px; border-left: 5px solid #00A8A8;">
+                    <h5 style="margin-bottom: 12px; color: #00A8A8; font-weight: 700;">
+                        <i class="fas fa-shield-alt"></i> Privacy & Security
+                    </h5>
+                    <p style="color: #34495e; margin-bottom: 0; font-size: 15px;">
+                        All your health data is encrypted end-to-end. We comply with HIPAA regulations and never share your information 
+                        with third parties without your consent.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div style="padding: 30px; background: white; border: 2px solid #F8F9FA; border-radius: 15px; border-left: 5px solid #1976D2;">
+                    <h5 style="margin-bottom: 12px; color: #1976D2; font-weight: 700;">
+                        <i class="fas fa-chart-line"></i> Explainability
+                    </h5>
+                    <p style="color: #34495e; margin-bottom: 0; font-size: 15px;">
+                        Understand why we made a certain prediction. Our AI explains which symptoms contributed most to each prediction.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div style="padding: 30px; background: white; border: 2px solid #F8F9FA; border-radius: 15px; border-left: 5px solid #4CAF50;">
+                    <h5 style="margin-bottom: 12px; color: #4CAF50; font-weight: 700;">
+                        <i class="fas fa-mobile-alt"></i> 24/7 Availability
+                    </h5>
+                    <p style="color: #34495e; margin-bottom: 0; font-size: 15px;">
+                        Get medical guidance anytime, anywhere. Our chatbot is always available to help, without appointment delays.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div style="padding: 30px; background: white; border: 2px solid #F8F9FA; border-radius: 15px; border-left: 5px solid #FFA726;">
+                    <h5 style="margin-bottom: 12px; color: #FFA726; font-weight: 700;">
+                        <i class="fas fa-headset"></i> Continuous Learning
+                    </h5>
+                    <p style="color: #34495e; margin-bottom: 0; font-size: 15px;">
+                        Our AI improves over time based on user feedback and new medical research, ensuring accuracy improves continuously.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FAQ -->
+        <div style="margin-top: 80px;">
+            <h2 style="color: #00A8A8; text-align: center; margin-bottom: 50px; font-weight: 700;">Frequently Asked Questions</h2>
+            
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            Is MediBot a replacement for doctor visits?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            No, MediBot is a preliminary assessment tool designed to help you understand your symptoms and guide you to appropriate medical professionals. It is not a diagnosis and should never replace professional medical advice. Always consult a qualified doctor for proper diagnosis and treatment.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            How accurate are the predictions?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Our AI models have been tested with 95%+ accuracy on symptom-disease prediction tasks. However, accuracy depends on the quality and completeness of symptom information provided. The more detailed you are about your symptoms, the better the analysis.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            Is my data safe and private?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes. All your health data is encrypted end-to-end and stored securely on our servers. We comply with HIPAA regulations and never share your information with third parties without your explicit consent. Your privacy is our top priority.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                            Can I book appointments directly?
+                        </button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes! After receiving predictions, you can browse our database of 200+ hospitals and specialists, check reviews and ratings, and view contact information directly through our platform.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                            Which areas does MediBot cover?
+                        </button>
+                    </h2>
+                    <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Currently, MediBot covers Andhra Pradesh and Telangana with 200+ hospitals. We're expanding to more states soon. The symptom analysis and disease prediction works for users worldwide, but hospital recommendations are specific to our coverage areas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CTA -->
+        <div style="text-align: center; padding: 60px 40px; background: linear-gradient(135deg, #00A8A8, #1976D2); 
+                    border-radius: 15px; color: white; margin-top: 80px;">
+            <h2 style="margin-bottom: 20px;">Ready to Get Started?</h2>
+            <p style="margin-bottom: 30px; font-size: 16px;">
+                Start your health journey with MediBot today. It's free, confidential, and available 24/7.
+            </p>
+            <a href="{% url 'chatbot:chat' %}" class="btn btn-light" style="padding: 12px 30px;">
+                <i class="fas fa-comments"></i> Start Chatting Now
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+.accordion-button {
+    padding: 15px 20px;
+    font-weight: 500;
+    color: #00A8A8;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: #F8F9FA;
+    color: #00A8A8;
+}
+
+.accordion-body {
+    padding: 20px;
+    color: #2c3e50;
+    line-height: 1.8;
+    font-size: 15px;
+}
+</style>
+{% endblock %}

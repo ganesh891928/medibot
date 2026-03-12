@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Featured Hospitals - MediBot{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Page Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold" style="color: #1a5f7a;">
+            <i class="fas fa-star me-3 text-warning"></i>Featured Hospitals
+        </h1>
+        <p class="lead text-muted">Top-rated healthcare facilities recommended by MediBot</p>
+    </div>
+
+    <!-- Featured Badge Legend -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-8">
+            <div class="card bg-light border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="text-muted mb-3">Why these hospitals?</h5>
+                    <div class="d-flex justify-content-around flex-wrap">
+                        <span class="badge bg-success p-2 m-1">
+                            <i class="fas fa-check me-1"></i>High Patient Ratings
+                        </span>
+                        <span class="badge bg-primary p-2 m-1">
+                            <i class="fas fa-certificate me-1"></i>Accredited
+                        </span>
+                        <span class="badge bg-info p-2 m-1">
+                            <i class="fas fa-user-md me-1"></i>Expert Specialists
+                        </span>
+                        <span class="badge bg-warning text-dark p-2 m-1">
+                            <i class="fas fa-award me-1"></i>Excellence Awards
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hospital Cards -->
+    <div class="row g-4">
+        {% for hospital in hospitals %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow border-0 featured-hospital-card">
+                <!-- Featured Badge -->
+                <div class="position-absolute top-0 end-0 m-3">
+                    <span class="badge bg-warning text-dark shadow-sm">
+                        <i class="fas fa-star me-1"></i>Featured
+                    </span>
+                </div>
+                
+                <!-- Hospital Image Placeholder -->
+                <div class="card-img-top bg-gradient text-white d-flex align-items-center justify-content-center" 
+                     style="height: 150px; background: linear-gradient(135deg, #1a5f7a, #57c4e5);">
+                    <i class="fas fa-hospital-alt fa-4x opacity-50"></i>
+                </div>
+                
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ hospital.name }}</h5>
+                    
+                    <!-- Rating -->
+                    <div class="mb-2">
+                        {% with rating=hospital.rating|floatformat:0|add:0 %}
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= rating %}
+                                    <i class="fas fa-star text-warning"></i>
+                                {% else %}
+                                    <i class="far fa-star text-warning"></i>
+                                {% endif %}
+                            {% endfor %}
+                        {% endwith %}
+                        <span class="ms-2 text-muted small">({{ hospital.rating }})</span>
+                    </div>
+                    
+                    <p class="text-muted small mb-2">
+                        <i class="fas fa-map-marker-alt me-2 text-danger"></i>
+                        {{ hospital.city }}, {{ hospital.district }}
+                    </p>
+                    
+                    {% if hospital.description %}
+                    <p class="card-text small">{{ hospital.description|truncatewords:20 }}</p>
+                    {% endif %}
+                    
+                    <div class="mt-3">
+                        {% if hospital.emergency_available %}
+                        <span class="badge bg-danger me-1">
+                            <i class="fas fa-ambulance me-1"></i>Emergency
+                        </span>
+                        {% endif %}
+                        {% if hospital.bed_count %}
+                        <span class="badge bg-info">
+                            <i class="fas fa-bed me-1"></i>{{ hospital.bed_count }} Beds
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-transparent border-0">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'hospital:hospital_detail' hospital.id %}" class="btn btn-primary">
+                            <i class="fas fa-info-circle me-2"></i>View Details
+                        </a>
+                        <a href="tel:{{ hospital.phone_number }}" class="btn btn-outline-success">
+                            <i class="fas fa-phone-alt me-2"></i>{{ hospital.phone_number }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <i class="fas fa-info-circle me-2"></i>
+                No featured hospitals available at the moment.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- CTA Section -->
+    <div class="text-center mt-5">
+        <a href="{% url 'hospital:hospital_list' %}" class="btn btn-lg btn-outline-primary">
+            <i class="fas fa-list me-2"></i>View All Hospitals
+        </a>
+    </div>
+</div>
+
+<style>
+.featured-hospital-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+.featured-hospital-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(26,95,122,0.2) !important;
+}
+</style>
+{% endblock %}

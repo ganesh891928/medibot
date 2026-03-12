@@ -1,0 +1,267 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}MediBot - AI Healthcare Assistant | Home{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* Add animation delays for sequential reveal */
+    .feature-card:nth-child(1) { animation-delay: 0.1s; }
+    .feature-card:nth-child(2) { animation-delay: 0.2s; }
+    .feature-card:nth-child(3) { animation-delay: 0.3s; }
+    .feature-card:nth-child(4) { animation-delay: 0.4s; }
+    .feature-card:nth-child(5) { animation-delay: 0.5s; }
+    .feature-card:nth-child(6) { animation-delay: 0.6s; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 col-md-10 mx-auto">
+                <div class="hero-content text-center">
+                    <h1 class="fade-in-up">Your AI-Powered Healthcare Assistant</h1>
+                    <p class="lead fade-in-up" style="animation-delay: 0.2s;">Get instant disease predictions and personalized hospital recommendations powered by advanced artificial intelligence</p>
+                    <div class="fade-in-up" style="animation-delay: 0.4s;">
+                        <a href="{% url 'chatbot:chat' %}" class="btn btn-hero-primary me-3 mb-3">
+                            <i class="fas fa-comments me-2"></i>Start Chat Now
+                        </a>
+                        <a href="{% url 'chatbot:how_it_works' %}" class="btn btn-hero-outline mb-3">
+                            <i class="fas fa-info-circle me-2"></i>How It Works
+                        </a>
+                    </div>
+                    
+                    <!-- Hero Stats -->
+                    <div class="hero-stats justify-content-center fade-in-up" style="animation-delay: 0.6s;">
+                        <div class="stat-item">
+                            <h3>52+</h3>
+                            <p>Diseases Covered</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>146+</h3>
+                            <p>Hospitals Listed</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>60+</h3>
+                            <p>Districts Served</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Key Features -->
+<section class="features-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Why Choose MediBot?</h2>
+            <p class="section-subtitle">Intelligent healthcare assistance powered by cutting-edge AI technology</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Powered Analysis</h3>
+                    <p>Advanced machine learning algorithms analyze your symptoms to predict probable diseases with remarkable accuracy and precision.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <h3>Smart Hospital Finder</h3>
+                    <p>Discover the best hospitals near you with specialized care, complete with real-time availability and distance calculations.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Natural Conversations</h3>
+                    <p>Engage in human-like conversations powered by natural language processing for intuitive symptom collection.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Transparent Insights</h3>
+                    <p>Understand the reasoning behind every prediction with detailed explanations of contributing symptoms and correlations.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Privacy Secured</h3>
+                    <p>Your health data remains anonymous and protected. We prioritize your privacy with enterprise-grade security measures.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Always Available</h3>
+                    <p>Access healthcare guidance 24/7 from anywhere, on any device. Help is always just a message away.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-5" style="background: var(--light-gray);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">How MediBot Works</h2>
+            <p class="section-subtitle">Simple, fast, and accurate healthcare assistance in four easy steps</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3 text-center fade-in-up">
+                <div style="width: 100px; height: 100px; margin: 0 auto 20px; background: linear-gradient(135deg, #00A8A8 0%, #26C6DA 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; color: white; box-shadow: var(--shadow-md);">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+                <h5 style="font-weight: 700; color: var(--text-dark); margin-bottom: 12px;">1. Describe Symptoms</h5>
+                <p class="text-muted">Share your symptoms in plain language through our conversational chat</p>
+            </div>
+            <div class="col-md-6 col-lg-3 text-center fade-in-up" style="animation-delay: 0.2s;">
+                <div style="width: 100px; height: 100px; margin: 0 auto 20px; background: linear-gradient(135deg, #1976D2 0%, #2196F3 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; color: white; box-shadow: var(--shadow-md);">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h5 style="font-weight: 700; color: var(--text-dark); margin-bottom: 12px;">2. AI Analysis</h5>
+                <p class="text-muted">Our AI processes symptoms using advanced machine learning models</p>
+            </div>
+            <div class="col-md-6 col-lg-3 text-center fade-in-up" style="animation-delay: 0.4s;">
+                <div style="width: 100px; height: 100px; margin: 0 auto 20px; background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; color: white; box-shadow: var(--shadow-md);">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+                <h5 style="font-weight: 700; color: var(--text-dark); margin-bottom: 12px;">3. Get Predictions</h5>
+                <p class="text-muted">Receive probable diseases with confidence scores</p>
+            </div>
+            <div class="col-md-6 col-lg-3 text-center fade-in-up" style="animation-delay: 0.6s;">
+                <div style="width: 100px; height: 100px; margin: 0 auto 20px; background: linear-gradient(135deg, #FFA726 0%, #FB8C00 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; color: white; box-shadow: var(--shadow-md);">
+                    <i class="fas fa-map-location-dot"></i>
+                </div>
+                <h5 style="font-weight: 700; color: var(--text-dark); margin-bottom: 12px;">4. Find Hospitals</h5>
+                <p class="text-muted">Discover matching hospitals in your area</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Hospitals -->
+{% if featured_hospitals %}
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Featured Healthcare Providers</h2>
+            <p class="section-subtitle">Top-rated hospitals across Andhra Pradesh and Telangana</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for hospital in featured_hospitals %}
+            <div class="col-md-6 col-lg-4">
+                <div class="hospital-card fade-in-up">
+                    {% if hospital.image_url %}
+                        <img src="{{ hospital.image_url }}" alt="{{ hospital.name }}" onerror="this.src='https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800';">
+                    {% else %}
+                        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800" alt="{{ hospital.name }}">
+                    {% endif %}
+                    <div class="hospital-info">
+                        <h3>{{ hospital.name }}</h3>
+                        <div class="hospital-badges mb-3">
+                            <span class="hospital-badge badge-rating">
+                                <i class="fas fa-star"></i> {{ hospital.rating|floatformat:1 }}
+                            </span>
+                            {% if hospital.emergency_available %}
+                            <span class="hospital-badge badge-emergency">
+                                <i class="fas fa-ambulance"></i> 24/7 Emergency
+                            </span>
+                            {% endif %}
+                        </div>
+                        <div class="hospital-details">
+                            <div class="mb-2">
+                                <i class="fas fa-map-marker-alt"></i>
+                                {{ hospital.city }}, {{ hospital.district }}
+                            </div>
+                        </div>
+                        <a href="{% url 'hospital:hospital_detail' hospital.id %}" class="btn btn-hospital">
+                            <i class="fas fa-info-circle me-2"></i>View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{% url 'hospital:hospital_list' %}" class="btn btn-primary">
+                <i class="fas fa-hospital me-2"></i>Browse All Hospitals
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="py-5" style="background: var(--gradient-primary); color: var(--white);">
+    <div class="container text-center">
+        <h2 style="font-size: 42px; font-weight: 800; margin-bottom: 24px;">Ready to Get Started?</h2>
+        <p style="font-size: 20px; margin-bottom: 32px; opacity: 0.95;">Chat with MediBot now and experience intelligent healthcare assistance</p>
+        <a href="{% url 'chatbot:chat' %}" class="btn btn-hero-primary" style="background: var(--white); color: var(--primary-teal);">
+            <i class="fas fa-comments me-2"></i>Start Your Consultation Now
+        </a>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Add scroll-based animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe all animated elements
+    document.querySelectorAll('.fade-in-up, .fade-in').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'all 0.6s ease-out';
+        observer.observe(el);
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+</script>
+{% endblock %}

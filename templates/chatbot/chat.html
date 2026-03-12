@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}MediBot - Chat with AI Healthcare Assistant{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: var(--light-gray); min-height: calc(100vh - 120px);">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 col-xl-9 mx-auto">
+                <div class="text-center mb-4 fade-in-up">
+                    <h2 class="text-gradient" style="font-size: 36px; font-weight: 800; margin-bottom: 16px;">Chat with MediBot</h2>
+                    <p style="color: var(--text-light); font-size: 16px;">Describe your symptoms and get intelligent healthcare guidance powered by AI</p>
+                </div>
+                
+                <!-- Disclaimer Alert -->
+                <div class="alert fade-in-up" style="background: linear-gradient(135deg, #FFA726 0%, #FB8C00 100%); color: white; border: none; border-radius: 16px; padding: 20px; box-shadow: var(--shadow-sm); animation-delay: 0.2s;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 20px; margin-right: 8px;"></i> 
+                    <strong>Important Disclaimer:</strong>
+                    This is a preliminary health assessment tool and is NOT a medical diagnosis. 
+                    Always consult with a qualified healthcare professional for proper diagnosis and treatment.
+                </div>
+                
+                <!-- Chat Container -->
+                <div class="chat-container fade-in-up" style="animation-delay: 0.4s;">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <h2>
+                            <i class="fas fa-robot"></i> MediBot Assistant
+                        </h2>
+                        <div class="status">
+                            <div class="status-dot"></div>
+                            <span>Online</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Messages Container -->
+                    <div class="chat-messages" id="messagesContainer">
+                        <!-- Welcome message -->
+                        <div class="message bot">
+                            <div class="message-content">
+                                <strong>👋 Welcome to MediBot!</strong><br>
+                                I'm your AI healthcare assistant ready to help you understand your symptoms and find the right healthcare facilities.<br><br>
+                                <em>Tell me about your symptoms to get started...</em>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Input Area -->
+                    <div class="chat-input-area">
+                        <input 
+                            type="text" 
+                            id="chatInput" 
+                            placeholder="Type your symptoms here..." 
+                            autocomplete="off"
+                        >
+                        <button id="sendButton" title="Send message">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Session Info -->
+                <input type="hidden" id="sessionId" value="{{ session.session_id }}">
+                
+                <!-- Action Buttons -->
+                <div class="mt-4 text-center fade-in-up" style="animation-delay: 0.6s;">
+                    <button class="btn btn-secondary me-2 mb-2" onclick="resetChat()">
+                        <i class="fas fa-refresh me-2"></i>New Chat
+                    </button>
+                    <button class="btn btn-secondary me-2 mb-2" onclick="showSymptomTips()">
+                        <i class="fas fa-lightbulb me-2"></i>Symptom Tips
+                    </button>
+                    <button class="btn btn-secondary mb-2" onclick="downloadHistory()">
+                        <i class="fas fa-download me-2"></i>Download History
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Symptom Tips Modal -->
+<div class="modal fade" id="symptomTipsModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="border-radius: 20px; border: none; box-shadow: var(--shadow-lg);">
+            <div class="modal-header" style="background: var(--gradient-primary); color: white; border-radius: 20px 20px 0 0; border-bottom: none; padding: 24px;">
+                <h5 class="modal-title" style="font-weight: 700;">
+                    <i class="fas fa-info-circle me-2"></i>How to Describe Symptoms
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" style="padding: 24px;">
+                <h6 style="color: var(--primary-teal); font-weight: 700; margin-bottom: 16px;">Tips for better results:</h6>
+                <ul style="line-height: 2; color: var(--text-light);">
+
+                    <li>Be specific about where the pain/symptom is located</li>
+                    <li>Mention how long you've had the symptom (e.g., "for 2 days")</li>
+                    <li>Describe the severity (mild, moderate, severe)</li>
+                    <li>List multiple symptoms if you have them</li>
+                    <li>Mention when the symptom started (suddenly or gradually)</li>
+                </ul>
+                
+                <h6 class="mt-3">Example inputs:</h6>
+                <div style="background: var(--light-bg); padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+                    <strong>"I have a severe headache and fever for 2 days"</strong>
+                </div>
+                <div style="background: var(--light-bg); padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+                    <strong>"Chest pain since morning, mild difficulty breathing"</strong>
+                </div>
+                <div style="background: var(--light-bg); padding: 10px; border-radius: 5px;">
+                    <strong>"Stomach pain and nausea for 3 days"</strong>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Got It!</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Initialize chat
+document.addEventListener('DOMContentLoaded', function() {
+    const sessionId = document.getElementById('sessionId').value;
+    window.chatManager = new ChatManager(sessionId);
+});
+
+function resetChat() {
+    if (confirm('Are you sure you want to start a new chat?')) {
+        location.reload();
+    }
+}
+
+function showSymptomTips() {
+    const modal = new bootstrap.Modal(document.getElementById('symptomTipsModal'));
+    modal.show();
+}
+
+function downloadHistory() {
+    // Placeholder for download functionality
+    showNotification('info', 'Download feature coming soon!');
+}
+</script>
+{% endblock %}

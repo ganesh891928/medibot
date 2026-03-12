@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Symptoms Database - MediBot{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Page Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold" style="color: #1a5f7a;">
+            <i class="fas fa-notes-medical me-3"></i>Symptoms Database
+        </h1>
+        <p class="lead text-muted">Browse our comprehensive database of medical symptoms</p>
+    </div>
+
+    <div class="row">
+        <!-- Sidebar Filters -->
+        <div class="col-lg-3 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filter by Category</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'chatbot:symptom_list' %}" 
+                       class="list-group-item list-group-item-action {% if not selected_category %}active{% endif %}">
+                        <i class="fas fa-globe me-2"></i>All Categories
+                    </a>
+                    {% for cat in categories %}
+                    <a href="{% url 'chatbot:symptom_list' %}?category={{ cat }}" 
+                       class="list-group-item list-group-item-action {% if selected_category == cat %}active{% endif %}">
+                        {% if cat == 'respiratory' %}
+                            <i class="fas fa-lungs me-2"></i>
+                        {% elif cat == 'digestive' %}
+                            <i class="fas fa-stomach me-2"></i>
+                        {% elif cat == 'neurological' %}
+                            <i class="fas fa-brain me-2"></i>
+                        {% elif cat == 'cardiovascular' %}
+                            <i class="fas fa-heartbeat me-2"></i>
+                        {% elif cat == 'musculoskeletal' %}
+                            <i class="fas fa-bone me-2"></i>
+                        {% elif cat == 'dermatological' %}
+                            <i class="fas fa-hand-sparkles me-2"></i>
+                        {% else %}
+                            <i class="fas fa-stethoscope me-2"></i>
+                        {% endif %}
+                        {{ cat|title }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="card shadow-sm border-0 mt-4">
+                <div class="card-body text-center">
+                    <h6 class="text-muted mb-3">Have symptoms?</h6>
+                    <a href="{% url 'chatbot:chat' %}" class="btn btn-success w-100">
+                        <i class="fas fa-robot me-2"></i>Start Diagnosis
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Symptoms Grid -->
+        <div class="col-lg-9">
+            <div class="mb-3 d-flex justify-content-between align-items-center">
+                <span class="text-muted">
+                    Showing {{ symptoms.count }} symptom{% if symptoms.count != 1 %}s{% endif %}
+                    {% if selected_category %} in <strong>{{ selected_category|title }}</strong>{% endif %}
+                </span>
+            </div>
+
+            <div class="row g-4">
+                {% for symptom in symptoms %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0 symptom-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start">
+                                <div class="symptom-icon me-3">
+                                    {% if symptom.severity_indicator %}
+                                        <i class="fas fa-exclamation-circle text-danger fa-2x"></i>
+                                    {% else %}
+                                        <i class="fas fa-check-circle text-success fa-2x"></i>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1">{{ symptom.name }}</h5>
+                                    <span class="badge bg-secondary mb-2">{{ symptom.category|title }}</span>
+                                    {% if symptom.description %}
+                                        <p class="card-text small text-muted mb-0">{{ symptom.description|truncatewords:20 }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <small class="text-muted">
+                                {% if symptom.severity_indicator %}
+                                    <i class="fas fa-warning text-warning me-1"></i> May indicate serious condition
+                                {% else %}
+                                    <i class="fas fa-info-circle me-1"></i> Common symptom
+                                {% endif %}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info text-center">
+                        <i class="fas fa-info-circle me-2"></i>
+                        No symptoms found in this category.
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.symptom-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.symptom-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+}
+.symptom-icon {
+    min-width: 40px;
+}
+.list-group-item.active {
+    background-color: #1a5f7a;
+    border-color: #1a5f7a;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MediBot - AI Healthcare Assistant{% endblock %}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    {% block extra_head %}{% endblock %}
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'chatbot:index' %}">
+                <i class="fas fa-hospital-user"></i> MediBot
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border: 2px solid var(--primary-teal);">
+                <span class="navbar-toggler-icon" style="filter: invert(0.5) sepia(1) saturate(10) hue-rotate(160deg);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'chatbot:index' %}">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'chat' in request.path %}active{% endif %}" href="{% url 'chatbot:chat' %}">
+                            <i class="fas fa-comments me-1"></i>Chatbot
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'hospital' in request.path %}active{% endif %}" href="{% url 'hospital:hospital_list' %}">
+                            <i class="fas fa-hospital me-1"></i>Hospitals
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'how-it-works' in request.path %}active{% endif %}" href="{% url 'chatbot:how_it_works' %}">
+                            <i class="fas fa-info-circle me-1"></i>How It Works
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'about' in request.path %}active{% endif %}" href="{% url 'chatbot:about' %}">
+                            <i class="fas fa-user me-1"></i>About
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-hospital-user"></i> MediBot</h4>
+                    <p>AI-powered healthcare assistant providing intelligent disease prediction and hospital recommendations across Andhra Pradesh and Telangana.</p>
+                    <div class="social-links mt-3">
+                        <a href="#" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Twitter" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="{% url 'chatbot:index' %}">Home</a>
+                    <a href="{% url 'chatbot:chat' %}">Start Chat</a>
+                    <a href="{% url 'hospital:hospital_list' %}">Find Hospitals</a>
+                    <a href="{% url 'chatbot:how_it_works' %}">How It Works</a>
+                    <a href="{% url 'chatbot:about' %}">About Us</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <a href="{% url 'chatbot:symptom_list' %}">Symptoms Guide</a>
+                    <a href="{% url 'hospital:emergency_hospitals' %}">Emergency Services</a>
+                    <a href="{% url 'chatbot:how_it_works' %}">Healthcare Tips</a>
+                    <a href="tel:108">Emergency: 108</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <div style="color: rgba(255, 255, 255, 0.8); line-height: 2;">
+                        <p class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>Hyderabad, Telangana, India</p>
+                        <p class="mb-2"><i class="fas fa-envelope me-2"></i><a href="mailto:support@medibot.ai" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">support@medibot.ai</a></p>
+                        <p class="mb-0"><i class="fas fa-phone me-2"></i><a href="tel:+911800123456" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">+91 1800-MEDIBOT</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MediBot. All rights reserved. | <a href="#" style="color: var(--primary-teal-light); text-decoration: none;">Privacy Policy</a> | <a href="#" style="color: var(--primary-teal-light); text-decoration: none;">Terms of Service</a></p>
+                <p style="font-size: 13px; margin-top: 12px; color: rgba(255, 255, 255, 0.7);">
+                    <i class="fas fa-exclamation-triangle me-1"></i><strong>Medical Disclaimer:</strong> This system provides preliminary healthcare assessment only and is NOT a substitute for professional medical diagnosis. Always consult with qualified healthcare professionals for medical advice.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Main JS -->
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

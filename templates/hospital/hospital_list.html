@@ -1,0 +1,408 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}MediBot - Hospital Directory | Find Hospitals in AP & Telangana{% endblock %}
+
+{% block content %}
+<section class="section-padding">
+    <div class="container">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h2>Hospital Directory</h2>
+            <p class="text-muted">Find the best hospitals in Andhra Pradesh and Telangana</p>
+        </div>
+        
+        <!-- Search and Filter -->
+        <div class="row mb-4">
+            <div class="col-lg-12">
+                <form id="filterForm" method="GET" class="card p-4">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Search Hospital Name</label>
+                            <input 
+                                type="text" 
+                                name="search" 
+                                class="form-control" 
+                                placeholder="Enter hospital name..." 
+                                value="{{ search_query }}"
+                            >
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">District</label>
+                            <select name="district" class="form-select" id="districtFilter">
+                                <option value="">All Districts</option>
+                                {% for district in districts %}
+                                    <option value="{{ district }}" {% if district == selected_district %}selected{% endif %}>
+                                        {{ district }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Specialization</label>
+                            <select name="specialty" class="form-select" id="specialtyFilter">
+                                <option value="">All Specializations</option>
+                                {% for specialty in specialties %}
+                                    <option value="{{ specialty }}" {% if specialty == selected_specialty %}selected{% endif %}>
+                                        {{ specialty }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Results Count -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <p class="text-muted">
+                    Showing <strong>{{ hospitals|length }}</strong> hospital(s)
+                    {% if search_query %}for <strong>"{{ search_query }}"{% endif %}
+                    {% if selected_district %}in <strong>{{ selected_district }}</strong>{% endif %}
+                </p>
+            </div>
+        </div>
+
+        <!-- Map Preview -->
+        {% if hospitals %}
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card p-3" style="border: 1px solid #E8EDF2;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h5 style="margin: 0; color: var(--primary-color);">Hospitals Map</h5>
+                        <span class="text-muted" style="font-size: 13px;">Click “Map” on a hospital card to focus</span>
+                    </div>
+                    <div id="hospitalListMap" style="height: 360px; border-radius: 8px;"></div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Hospital Grid -->
+        {% if hospitals %}
+        <div class="row">
+            {% for hospital in hospitals %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="hospital-card" data-hospital-id="{{ hospital.id }}" data-latitude="{{ hospital.latitude }}" data-longitude="{{ hospital.longitude }}">
+                    <div class="hospital-image">
+                        {% if hospital.image_url %}
+                            <img src="{{ hospital.image_url }}" alt="{{ hospital.name }}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <i class="fas fa-hospital" style="display: none;"></i>
+                        {% else %}
+                            <i class="fas fa-hospital"></i>
+                        {% endif %}
+                        {% if hospital.emergency_available %}
+                        <div class="hospital-badge">
+                            <i class="fas fa-ambulance"></i> Emergency
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="hospital-info">
+                        <div class="hospital-name">{{ hospital.name }}</div>
+                        
+                        <div class="hospital-location">
+                            <i class="fas fa-map-marker-alt"></i> 
+                            {{ hospital.city }}, {{ hospital.district }}
+                        </div>
+                        
+                        <div class="hospital-specs">
+                            {% for spec in hospital.specializations.all|slice:":3" %}
+                            <span class="spec-badge">{{ spec.specialty_name }}</span>
+                            {% endfor %}
+                            {% if hospital.specializations.count > 3 %}
+                            <span class="spec-badge">+{{ hospital.specializations.count|add:"-3" }} more</span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="hospital-rating">
+                            <div class="stars">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= hospital.rating %}
+                                        <i class="fas fa-star"></i>
+                                    {% else %}
+                                        <i class="far fa-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                                <span class="text-muted" style="margin-left: 5px;">{{ hospital.rating|floatformat:1 }}/5</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin: 10px 0; font-size: 13px; color: var(--text-secondary);">
+                            <i class="fas fa-phone"></i> {{ hospital.phone_number }}
+                        </div>
+                        
+                        <div class="hospital-actions">
+                            <a href="{% url 'hospital:hospital_detail' hospital.id %}" class="btn btn-view-details">
+                                View Details
+                            </a>
+                            <button type="button" class="btn btn-outline-primary btn-sm" data-map-focus="{{ hospital.id }}">
+                                Map
+                            </button>
+                            <button class="btn btn-book-appointment" onclick="openAppointmentModal({{ hospital.id }}, '{{ hospital.name }}')">
+                                Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page=1">First</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                </li>
+                {% endif %}
+                
+                {% for num in page_obj.paginator.page_range %}
+                <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+                {% endfor %}
+                
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        
+        {% else %}
+        <!-- No Results -->
+        <div class="alert alert-info text-center">
+            <i class="fas fa-search"></i> No hospitals found matching your criteria. Try adjusting your filters.
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+#hospitalListMap {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.hospital-card.is-focused {
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+</style>
+
+<!-- Appointment Modal -->
+<div class="modal fade" id="appointmentModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Book Appointment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="appointmentForm">
+                    <input type="hidden" id="hospitalId" value="">
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Hospital</label>
+                        <input type="text" class="form-control" id="hospitalName" disabled>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" id="patientName" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" class="form-control" id="patientEmail" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-control" id="patientPhone" required placeholder="10-digit number">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Specialization *</label>
+                        <select class="form-select" id="specialty" required>
+                            <option value="">Select specialty...</option>
+                        </select>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Appointment Date *</label>
+                            <input type="date" class="form-control" id="appointmentDate" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Appointment Time *</label>
+                            <input type="time" class="form-control" id="appointmentTime" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Reason for Visit *</label>
+                        <textarea class="form-control" id="reason" rows="3" required placeholder="Describe your symptoms or reason for visit..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="submitAppointment()">Book Appointment</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function openAppointmentModal(hospitalId, hospitalName) {
+    document.getElementById('hospitalId').value = hospitalId;
+    document.getElementById('hospitalName').value = hospitalName;
+    
+    // Fetch hospital specializations
+    fetch(`/hospital/api/${hospitalId}/specializations/`)
+        .then(response => response.json())
+        .then(data => {
+            const select = document.getElementById('specialty');
+            select.innerHTML = '<option value="">Select specialty...</option>';
+            data.specializations.forEach(spec => {
+                const option = document.createElement('option');
+                option.value = spec.specialty_name;
+                option.textContent = spec.specialty_name;
+                select.appendChild(option);
+            });
+        });
+    
+    const modal = new bootstrap.Modal(document.getElementById('appointmentModal'));
+    modal.show();
+}
+
+function submitAppointment() {
+    const hospitalId = document.getElementById('hospitalId').value;
+    const formData = {
+        patient_name: document.getElementById('patientName').value,
+        patient_email: document.getElementById('patientEmail').value,
+        patient_phone: document.getElementById('patientPhone').value,
+        specialty: document.getElementById('specialty').value,
+        appointment_date: document.getElementById('appointmentDate').value,
+        appointment_time: document.getElementById('appointmentTime').value,
+        reason: document.getElementById('reason').value
+    };
+    
+    // Validate form
+    const errors = validateAppointmentForm(formData);
+    if (errors.length > 0) {
+        showNotification('error', errors.join('\n'));
+        return;
+    }
+    
+    // Submit appointment
+    HospitalManager.bookAppointment(hospitalId, formData).then(result => {
+        if (result) {
+            bootstrap.Modal.getInstance(document.getElementById('appointmentModal')).hide();
+            document.getElementById('appointmentForm').reset();
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    var mapContainer = document.getElementById('hospitalListMap');
+    if (!mapContainer) {
+        return;
+    }
+
+    if (typeof L === 'undefined') {
+        mapContainer.innerHTML = '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--text-secondary);"><div><i class="fas fa-exclamation-triangle" style="font-size: 24px; margin-bottom: 10px;"></i><br>Map library failed to load</div></div>';
+        return;
+    }
+
+    var hospitals = [
+        {% for hospital in hospitals %}
+        {
+            id: {{ hospital.id }},
+            name: "{{ hospital.name|escapejs }}",
+            lat: {% if hospital.latitude %}{{ hospital.latitude }}{% else %}null{% endif %},
+            lng: {% if hospital.longitude %}{{ hospital.longitude }}{% else %}null{% endif %},
+            city: "{{ hospital.city|escapejs }}",
+            state: "{{ hospital.state|escapejs }}",
+            detailUrl: "{% url 'hospital:hospital_detail' hospital.id %}",
+            mapsUrl: "{{ hospital.maps_link }}"
+        }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    var map = L.map('hospitalListMap').setView([17.5, 79.0], 7);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors',
+        maxZoom: 19
+    }).addTo(map);
+
+    var markers = {};
+    var bounds = [];
+
+    hospitals.forEach(function(hospital) {
+        if (hospital.lat === null || hospital.lng === null) {
+            return;
+        }
+
+        var marker = L.marker([hospital.lat, hospital.lng]).addTo(map);
+        marker.bindPopup(
+            '<div style="text-align: center; max-width: 200px;">' +
+                '<strong>' + hospital.name + '</strong><br>' +
+                '<small>' + hospital.city + ', ' + hospital.state + '</small><br>' +
+                '<a href="' + hospital.detailUrl + '" style="color: #007bff; text-decoration: none;">View details</a>' +
+            '</div>'
+        );
+
+        marker.on('click', function() {
+            focusHospitalCard(hospital.id);
+        });
+
+        markers[hospital.id] = marker;
+        bounds.push([hospital.lat, hospital.lng]);
+    });
+
+    if (bounds.length > 0) {
+        map.fitBounds(bounds, { padding: [30, 30] });
+    }
+
+    function focusHospitalCard(hospitalId) {
+        document.querySelectorAll('.hospital-card').forEach(function(card) {
+            card.classList.remove('is-focused');
+        });
+
+        var card = document.querySelector('.hospital-card[data-hospital-id="' + hospitalId + '"]');
+        if (card) {
+            card.classList.add('is-focused');
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
+    document.querySelectorAll('[data-map-focus]').forEach(function(button) {
+        button.addEventListener('click', function(event) {
+            event.preventDefault();
+            var hospitalId = this.getAttribute('data-map-focus');
+            var marker = markers[hospitalId];
+            if (marker) {
+                map.setView(marker.getLatLng(), 15, { animate: true });
+                marker.openPopup();
+                focusHospitalCard(hospitalId);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

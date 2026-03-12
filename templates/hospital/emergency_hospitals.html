@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Emergency Hospitals - MediBot{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Emergency Banner -->
+    <div class="alert alert-danger shadow-sm mb-5">
+        <div class="d-flex align-items-center">
+            <div class="me-4">
+                <i class="fas fa-ambulance fa-3x"></i>
+            </div>
+            <div>
+                <h4 class="alert-heading mb-1">
+                    <i class="fas fa-phone-alt me-2"></i>Emergency? Call 108 or 112
+                </h4>
+                <p class="mb-0">If you're experiencing a medical emergency, please call emergency services immediately.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-danger">
+            <i class="fas fa-hospital-alt me-3"></i>Emergency Hospitals
+        </h1>
+        <p class="lead text-muted">Find hospitals with 24/7 emergency services near you</p>
+    </div>
+
+    <!-- Location Filter -->
+    <div class="card shadow-sm border-0 mb-5">
+        <div class="card-body">
+            <form method="GET" class="row g-3 align-items-end">
+                <div class="col-md-9">
+                    <label class="form-label"><i class="fas fa-map-marker-alt me-2"></i>Filter by Location</label>
+                    <input type="text" name="location" class="form-control form-control-lg" 
+                           placeholder="Enter city or district..." value="{{ location }}">
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-danger btn-lg w-100">
+                        <i class="fas fa-search me-2"></i>Search
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hospital Cards -->
+    <div class="row g-4">
+        {% for hospital in hospitals %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 hospital-card">
+                <div class="card-header bg-danger text-white">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-hospital me-2"></i>
+                        <span class="badge bg-white text-danger ms-auto">
+                            <i class="fas fa-check-circle me-1"></i>24/7 Emergency
+                        </span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ hospital.name }}</h5>
+                    <p class="text-muted small mb-2">
+                        <i class="fas fa-map-marker-alt me-2 text-danger"></i>
+                        {{ hospital.address|truncatewords:10 }}
+                    </p>
+                    <p class="text-muted small mb-2">
+                        <i class="fas fa-city me-2"></i>
+                        {{ hospital.city }}, {{ hospital.district }}
+                    </p>
+                    <p class="mb-3">
+                        <i class="fas fa-phone me-2 text-success"></i>
+                        <a href="tel:{{ hospital.phone_number }}" class="fw-bold text-success">
+                            {{ hospital.phone_number }}
+                        </a>
+                    </p>
+                    {% if hospital.bed_count %}
+                    <span class="badge bg-info">
+                        <i class="fas fa-bed me-1"></i>{{ hospital.bed_count }} Beds
+                    </span>
+                    {% endif %}
+                </div>
+                <div class="card-footer bg-transparent">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'hospital:hospital_detail' hospital.id %}" class="btn btn-outline-danger">
+                            <i class="fas fa-info-circle me-2"></i>View Details
+                        </a>
+                        <a href="tel:{{ hospital.phone_number }}" class="btn btn-danger">
+                            <i class="fas fa-phone-alt me-2"></i>Call Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-warning text-center">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                No emergency hospitals found{% if location %} in "{{ location }}"{% endif %}. Try a different location.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.hospital-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hospital-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(220,53,69,0.2) !important;
+}
+</style>
+{% endblock %}
